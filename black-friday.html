@@ -469,13 +469,13 @@
           <span class="bf-kicker">Black Friday week 2026</span>
           <h1>Black Friday Canada deals, <span class="hl">verified.</span></h1>
           <p class="hero-lede">The best Black Friday week deals in Canada — every price checked on the store's own page this morning, in Canadian dollars. Most are 50% off or more.</p>
-          <div class="countdown" id="countdown" aria-label="Countdown to Black Friday">
+          <div class="countdown" id="countdown" aria-label="Countdown to Cyber Monday">
             <div class="count-box"><b id="cd-d">1</b><span>days</span></div>
-            <div class="count-box"><b id="cd-h">0</b><span>hours</span></div>
+            <div class="count-box"><b id="cd-h">6</b><span>hours</span></div>
             <div class="count-box"><b id="cd-m">0</b><span>minutes</span></div>
             <div class="count-box"><b id="cd-s">0</b><span>seconds</span></div>
           </div>
-          <p class="hero-lede" id="cd-note" style="margin-bottom:0">until Black Friday — Friday, November 27, 2026</p>
+          <p class="hero-lede" id="cd-note" style="margin-bottom:0">until Cyber Monday — Monday, November 30, 2026</p>
         </div>
 
         <div class="trust-strip" aria-label="How this page works">
@@ -909,14 +909,15 @@
     </footer>
     <script>
       (function () {
-        // Countdown to Black Friday, Friday Nov 27, 2026 00:00 EST.
-        var target = new Date('2026-11-27T00:00:00-05:00').getTime();
+        // Countdown to Cyber Monday, Monday Nov 30, 2026 00:00 EST.
+        // (Was Black Friday, Fri Nov 27 — that date has passed.)
+        var target = new Date('2026-11-30T00:00:00-05:00').getTime();
         var dEl = document.getElementById('cd-d'), hEl = document.getElementById('cd-h'),
             mEl = document.getElementById('cd-m'), sEl = document.getElementById('cd-s'),
             note = document.getElementById('cd-note');
         function tick() {
           var diff = target - Date.now();
-          if (diff <= 0) { note.textContent = 'Black Friday is here — deals live now.'; return; }
+          if (diff <= 0) { dEl.textContent = 0; hEl.textContent = 0; mEl.textContent = 0; sEl.textContent = 0; note.textContent = 'Cyber Monday is here — deals live now.'; return; }
           var s = Math.floor(diff / 1000);
           dEl.textContent = Math.floor(s / 86400);
           hEl.textContent = Math.floor(s % 86400 / 3600);
