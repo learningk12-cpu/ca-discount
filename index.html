@@ -384,6 +384,15 @@
       footer p { margin: 0; color: var(--ink-2); font-size: 13.5px; max-width: 78ch; }
       .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
       .footer-links a { font-weight: 600; font-size: 14px; padding: 6px 0; display: inline-flex; align-items: center; min-height: 36px; }
+      .more-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      @media (max-width: 700px) { .more-cards { grid-template-columns: 1fr; } }
+      .more-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 22px 24px; box-shadow: var(--shadow);
+      }
+      .more-card h3 { font-size: 20px; margin: 0 0 6px; }
+      .more-card p { color: var(--ink-2); margin: 0 0 16px; font-size: 14.5px; }
+      .more-card .shop-btn { display: inline-block; }
     </style>
   </head>
   <body>
@@ -816,6 +825,23 @@
             <summary>Why did a price change when I clicked through?</summary>
             <p>Stores can change prices or sell out at any time. Prices here were correct when checked on the date shown on each deal — always confirm the price on the store's page before you buy.</p>
           </details>
+        </section>
+
+        <section class="block" id="more">
+          <h2>More from CA Discount</h2>
+          <p class="block-lede">Two more pages, updated every morning.</p>
+          <div class="more-cards">
+            <div class="more-card">
+              <h3>Mississauga grocery deals</h3>
+              <p>The cheapest butter of the day, plus the week's best flyer deals from No Frills, Food Basics, FreshCo, Metro and Walmart.</p>
+              <a class="shop-btn" href="/groceries">See grocery deals</a>
+            </div>
+            <div class="more-card">
+              <h3>Cheap flights to Europe</h3>
+              <p>Round-trip fares from Toronto to Europe — nonstop and 1-stop flights only, checked every morning.</p>
+              <a class="shop-btn" href="/flights">See flight deals</a>
+            </div>
+          </div>
         </section>
       </div>
     </main>
