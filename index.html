@@ -385,6 +385,14 @@
       .more-card h3 { font-size: 20px; margin: 0 0 6px; }
       .more-card p { color: var(--ink-2); margin: 0 0 16px; font-size: 14.5px; }
       .more-card .shop-btn { display: inline-block; }
+      .pinned-offer { display: grid; grid-template-columns: 1fr 1.2fr; gap: 20px; align-items: center; border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin: 0 0 26px; background: #fff; }
+      .pinned-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .pinned-photos img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; display: block; aspect-ratio: 1 / 1; }
+      .pinned-tag { display: inline-block; font-weight: 800; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); }
+      .pinned-body h2 { margin: 8px 0 10px; font-size: 26px; line-height: 1.25; }
+      .pinned-body p { margin: 0 0 14px; color: var(--ink-2); }
+      .pinned-note { font-size: 13px !important; margin: 12px 0 0 !important; }
+      @media (max-width: 700px) { .pinned-offer { grid-template-columns: 1fr; } }
     </style>
   </head>
   <body>
@@ -427,6 +435,20 @@
             <a class="post-deal-btn" href="/postadeal">Post a deal</a>
           </div>
         </div>
+
+        <section class="pinned-offer" aria-label="Featured offer">
+          <div class="pinned-photos">
+            <img src="assets/opencare-cleaning-1.jpg" alt="Dental hygienist cleaning a patient's teeth" decoding="async" width="800" height="369" />
+            <img src="assets/opencare-cleaning-2.jpg" alt="Dental hygienist cleaning a patient's teeth with an ultrasonic scaler" decoding="async" width="800" height="800" />
+          </div>
+          <div class="pinned-body">
+            <span class="pinned-tag">&#9733; Pinned &mdash; featured offer</span>
+            <h2>Get a $150 Mastercard gift card for your first dentist visit</h2>
+            <p>Book your first exam + cleaning through OpenCare, complete your visit and submit your receipt &mdash; OpenCare sends a $150 Mastercard gift card. Rewards are reviewed within 3 business days.</p>
+            <a class="shop-btn" href="https://is.gd/TEsjzw" target="_blank" rel="nofollow sponsored noopener">Book through OpenCare</a>
+            <p class="pinned-note">Photos are stock images of a dental cleaning. Offer from OpenCare &mdash; see their page for full terms.</p>
+          </div>
+        </section>
 
         <div class="filters" role="group" aria-label="Filter deals by store">
           <span class="filters-label" id="filter-label">Store:</span>
