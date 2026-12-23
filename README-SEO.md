@@ -174,3 +174,14 @@
   homepage, so it also appears on /page-2 until expiry — acceptable.
   REMOVE the banner section (and its `.featured-phones`/`.featured-photo`
   CSS) in the Jan 1, 2027 build, or sooner if the offers end early.
+- Featured Pita Land banner (added Dec 23, 2026, for that day's TikTok
+  video): a `.pinned-offer` section below the Costco Mobility banner,
+  "$5.99 Pita Land Express Box — today only Dec 23", conditions (limit
+  1, dine-in/take-out, participating Ontario locations), photo
+  assets/pitaland-anniversary.jpg, button to
+  https://pitaland.ca/news/pita-land-23rd-anniversary/. The deal ends
+  the night of Dec 23, 2026 — REMOVE this banner section in the
+  Dec 24, 2026 morning build, before publishing that day's deals.
+  build-page2.py copies the whole homepage, so if Dec 24 page-2 is
+  built from the Dec 23 homepage the banner may appear there for a
+  day; remove it from page-2 too if so.
