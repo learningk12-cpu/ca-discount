@@ -5,8 +5,7 @@ Reuses the homepage CSS/header/footer (same pattern as build-black-friday.py).
 Only ONE butter is listed: the single cheapest 454 g block in Mississauga that
 morning (checked across stores, but only the cheapest makes the page). The
 rest of the list is a mix of everything — milk, eggs, chicken, produce,
-bread, cheese, etc. All prices below are REAL verified prices from Thu
-Dec 3, 2026 (flyer week Dec 3 – Dec 9), checked on each store's own flyer.
+bread, cheese, etc. All prices below are REAL verified prices from Thu Dec 17, 2026 (flyer week Dec 17 – Dec 23), checked on each store's own flyer.
 Also patches the 7 live HTML pages (adds Groceries nav/footer links),
 sitemap.xml (adds /groceries), and the other page build scripts' nav/footer
 templates so the links survive rebuilds."""
@@ -15,10 +14,10 @@ import re
 BASE = "/home/hatch/workspace/ca-discount-site"
 SRC = f"{BASE}/index.html"
 
-DATE_ISO = "2026-12-03"
-DATE_LONG = "Thursday, December 3, 2026"
-DATE_SHORT = "Dec 3, 2026"
-FLYER_WEEK = "Dec 3 – Dec 9, 2026"
+DATE_ISO = "2026-12-17"
+DATE_LONG = "Thursday, December 17, 2026"
+DATE_SHORT = "Dec 17, 2026"
+FLYER_WEEK = "Dec 17 – Dec 23, 2026"
 
 with open(SRC, encoding="utf-8") as f:
     home = f.read()
@@ -33,6 +32,7 @@ NAV = """          <a href="https://cadiscount.ca/#today">Today's deals</a>
           <a href="/archive">Past deals</a>
           <a href="/page-2">Page 2</a>
           <a href="/groceries">Groceries</a>
+          <a href="/flights">Flights</a>
           <a href="/contact">Contact</a>"""
 
 FOOTER_LINKS = """          <a href="https://cadiscount.ca/#today">Today's deals</a>
@@ -41,10 +41,13 @@ FOOTER_LINKS = """          <a href="https://cadiscount.ca/#today">Today's deals
           <a href="/archive">Past deals</a>
           <a href="/page-2">Page 2</a>
           <a href="/groceries">Groceries</a>
+          <a href="/flights">Flights</a>
           <a href="/contact">Contact</a>
           <a href="/about">About</a>
           <a href="/privacy">Privacy</a>
           <a href="/postadeal">Post a deal</a>
+          <a href="/how-we-check">How we check deals</a>
+          <a href="/deal-guide">Deal guide</a>
           <a href="https://cadiscount.ca/">cadiscount.ca</a>"""
 
 HEADER = """    <header class="site-header">
@@ -126,9 +129,9 @@ PAGE_CSS = """
 # Edit this each morning and re-run to refresh the page.
 # (store, badge class, badge text, product, price, was, note, flyer url or None, photo)
 CHEAPEST_BUTTER = ("Walmart", "store-walmart", "WM", "Great Value Butter, 454 g",
-                   "4.97", "",
-                   "Cheapest butter in Mississauga today — same $4.97 as last week, now Great Value instead of Gay Lea",
-                   "https://weeklyadhunters.com/walmart-weekly-deals-flyer/",
+                   "4.97", "5.96",
+                   "Cheapest butter this week — Metro's $4.44 Lactantia ended Dec 16",
+                   "https://www.canadiansavers.ca/flyers/walmart-flyer/",
                    "great-value-butter.jpg")
 
 # (store, badge class, badge text, name, price, unit, note, flyer url, photo)
@@ -136,18 +139,18 @@ CHEAPEST_BUTTER = ("Walmart", "store-walmart", "WM", "Great Value Butter, 454 g"
 # Photos are representative pictures of each product (flyers have no
 # per-product photos to download) — see the note-box on the page.
 DEALS = [
-    ("Food Basics", "store-fb", "FB", "Blackberries", "1.77", "each",
-     "New low — was $2.97 at FreshCo last week", "https://www.caflyers.ca/food-basics-flyer-special-deals-3-december-2026/", "blackberries.jpg"),
-    ("Food Basics", "store-fb", "FB", "Lean Ground Beef Family Pack", "5.46", "/lb",
-     "Halal packs same price", "https://www.caflyers.ca/food-basics-flyer-special-deals-3-december-2026/", "ground-beef.jpg"),
-    ("No Frills", "store-nf", "NF", "PC Pasta", "1.00", "each",
-     "", "https://mydealr.ca/flyers/no-frills", "pasta.jpg"),
-    ("FreshCo", "store-fc", "FC", "Avocados 5 pk or Lemons 2 lb", "2.77", "",
-     "", "https://www.weeklyflyer.com/freshco", "avocados.jpg"),
-    ("Walmart", "store-walmart", "WM", "Seedless Cucumbers", "1.44", "each",
-     "", "https://weeklyadhunters.com/walmart-weekly-deals-flyer/", "cucumbers.jpg"),
-    ("Metro", "store-metro", "MT", "Fresh Split Chicken Breast", "2.99", "/lb",
-     "", "https://mydealr.ca/flyers/metro", "chicken-breast.jpg"),
+    ("Food Basics", "store-fb", "FB", "Selection Bacon, 375 g", "2.98", "each",
+     "", "https://flyerseek.com/food-basics-flyer/", "bacon.jpg"),
+    ("Food Basics", "store-fb", "FB", "Selection Large Eggs, 12-pack", "2.98", "each",
+     "", "https://flyerseek.com/food-basics-flyer/", "eggs-12.jpg"),
+    ("Food Basics", "store-fb", "FB", "Broccoli Crowns", "0.99", "each",
+     "", "https://flyerseek.com/food-basics-flyer/", "broccoli-crowns.jpg"),
+    ("No Frills", "store-nf", "NF", "Armstrong or PC Shredded Cheese or Armstrong Cheese Bar, 400 g", "3.98", "each",
+     "", "https://weeklyadhunters.com/no-frills-weekly-offer-flyers/", "shredded-cheese.jpg"),
+    ("No Frills", "store-nf", "NF", "Red or Green Seedless Grapes", "1.99", "/lb",
+     "", "https://weeklyadhunters.com/no-frills-weekly-offer-flyers/", "green-grapes.jpg"),
+    ("FreshCo", "store-fc", "FC", "Seedless Cucumbers", "0.99", "each",
+     "", "https://weeklyadhunters.com/freshco-weekly-deals-flyer/", "cucumbers.jpg"),
 ]
 
 
