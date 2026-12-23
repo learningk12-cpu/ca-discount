@@ -140,8 +140,37 @@
   Keep the Flights links in the homepage header + footer and in every
   standalone page's nav/footer, plus `/flights` in sitemap.xml (changefreq
   daily, priority 0.8). All 5 standalone build templates carry the Flights
-  link, so regenerated pages keep it.
+  link, so regenerated pages keep it. When fares change, update the
+  descriptive text too — hero "from $…", meta/Twitter description, footer
+  line, JSON-LD ItemList name and both FAQ answers must match the cards
+  (Dec 4, 2026 cleanup fixed stale Dec 1/Dec 2 text: hero $612.19 → $614.09,
+  checked Dec 3). Sitemap now lists 9 URLs (black-friday retired Dec 4);
+  build-flights.py asserts were updated to 9.
 - Never put Bilal's personal email (Yahoo) in any repo file or page. The
   contact page shows only contacts@cadiscount.ca.
 - Only ever touch the ca-discount repo. Pushes use the GitHub PAT helper:
   `python3 ~/workspace/custom-connectors/custom.github/bin/github-pat.py upload <local-file> <repo-path> [message]`
+- `how-we-check.html` and `deal-guide.html` are original-content pages
+  (built by `build-content-pages.py`, added Dec 22, 2026 ahead of an
+  AdSense application), served at `/how-we-check` and `/deal-guide`.
+  Both are in sitemap.xml (11 URLs total; build-flights.py's sitemap
+  assert updated to 11). Footer links "How we check deals" and
+  "Deal guide" were added to every live page and to the standalone
+  build-script templates (build-about-privacy, build-contact,
+  build-postadeal, build-archive, build-groceries, build-flights);
+  the homepage footer carries forward through daily rebuilds.
+  Keep both pages, their footer links, and their sitemap entries.
+- Featured Costco Mobility banner (added Dec 23, 2026, for that day's
+  TikTok video — Bilal's rule: always update the site for every video):
+  a `.pinned-offer` section directly below the pinned OpenCare banner
+  (OpenCare stays first), "Costco Mobility Boxing Week: up to $300
+  Costco Shop Card", four phone offers with conditions (return after
+  2 years or pay to keep, top-tier plan extra, in-warehouse kiosk only,
+  ends Dec 31, 2026), photo assets/costco-mobility-s26.jpg, button to
+  https://mobility.costco.ca/pages/promotions?prov=ON. It contains the
+  date "December 31, 2026" — daily date replacements must not mangle it
+  (check after each rebuild). Homepage builds chain from the previous
+  index.html so it carries forward; build-page2.py copies the whole
+  homepage, so it also appears on /page-2 until expiry — acceptable.
+  REMOVE the banner section (and its `.featured-phones`/`.featured-photo`
+  CSS) in the Jan 1, 2027 build, or sooner if the offers end early.
