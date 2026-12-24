@@ -204,3 +204,12 @@
 - The Pita Land today-only banner (Dec 23, 2026 video) was removed
   Dec 24, 2026 in the same update that added the Cineplex banner;
   page-2 had no copy.
+- Privacy page AdSense wording live Dec 24, 2026 (Bilal approved):
+  /privacy "Last updated: December 24, 2026" with an "Advertising
+  cookies" section disclosing Google AdSense / third-party vendors
+  using cookies based on prior visits, with Google Ads Settings and
+  aboutads.info opt-outs. The old "does not set advertising cookies"
+  denial is removed. Wording is in both privacy.html and
+  build-about-privacy.py (whose beacon f-string brace bug and missing
+  Post-a-deal footer link were also fixed Dec 24) so rebuilds keep it.
+  Do not restore the old denial — AdSense requires this disclosure.
