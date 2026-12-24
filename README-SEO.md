@@ -174,14 +174,20 @@
   homepage, so it also appears on /page-2 until expiry — acceptable.
   REMOVE the banner section (and its `.featured-phones`/`.featured-photo`
   CSS) in the Jan 1, 2027 build, or sooner if the offers end early.
-- Featured Pita Land banner (added Dec 23, 2026, for that day's TikTok
-  video): a `.pinned-offer` section below the Costco Mobility banner,
-  "$5.99 Pita Land Express Box — today only Dec 23", conditions (limit
-  1, dine-in/take-out, participating Ontario locations), photo
-  assets/pitaland-anniversary.jpg, button to
-  https://pitaland.ca/news/pita-land-23rd-anniversary/. The deal ends
-  the night of Dec 23, 2026 — REMOVE this banner section in the
-  Dec 24, 2026 morning build, before publishing that day's deals.
-  build-page2.py copies the whole homepage, so if Dec 24 page-2 is
-  built from the Dec 23 homepage the banner may appear there for a
-  day; remove it from page-2 too if so.
+- Featured Cineplex Holiday Gift Bundle banner (added Dec 24, 2026,
+  for that day's TikTok video): a `.pinned-offer` section below the
+  Costco Mobility banner, "Cineplex Holiday Gift Bundle: buy $50 gift
+  card, get up to $63 in free coupons", conditions (single transaction
+  by December 31, 2026, in theatre or cineplex.com only, coupons
+  redeemable Jan 1-Mar 31, 2027, while supplies last), photo
+  assets/cineplex-giftbundle.jpg, button to
+  https://www.cineplex.com/promos/holidaygifting. It contains the
+  date "December 31, 2026" — daily date replacements must not mangle
+  it (check after each rebuild). Homepage builds chain from the
+  previous index.html so it carries forward; build-page2.py copies
+  the whole homepage, so it may also appear on /page-2 until expiry.
+  REMOVE the banner section in the Jan 1, 2027 build, or sooner if
+  the offer ends early.
+- The Pita Land today-only banner (Dec 23, 2026 video) was removed
+  Dec 24, 2026 in the same update that added the Cineplex banner;
+  page-2 had no copy.
