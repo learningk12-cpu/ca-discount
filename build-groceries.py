@@ -5,7 +5,7 @@ Reuses the homepage CSS/header/footer (same pattern as build-black-friday.py).
 Only ONE butter is listed: the single cheapest 454 g block in Mississauga that
 morning (checked across stores, but only the cheapest makes the page). The
 rest of the list is a mix of everything — milk, eggs, chicken, produce,
-bread, cheese, etc. All prices below are REAL verified prices from Thu Dec 17, 2026 (flyer week Dec 17 – Dec 23), checked on each store's own flyer.
+bread, cheese, etc. All prices below are REAL verified prices from Thu Dec 24, 2026 (flyer week Dec 24 – Dec 30), checked on each store's own flyer.
 Also patches the 7 live HTML pages (adds Groceries nav/footer links),
 sitemap.xml (adds /groceries), and the other page build scripts' nav/footer
 templates so the links survive rebuilds."""
@@ -14,10 +14,10 @@ import re
 BASE = "/home/hatch/workspace/ca-discount-site"
 SRC = f"{BASE}/index.html"
 
-DATE_ISO = "2026-12-17"
-DATE_LONG = "Thursday, December 17, 2026"
-DATE_SHORT = "Dec 17, 2026"
-FLYER_WEEK = "Dec 17 – Dec 23, 2026"
+DATE_ISO = "2026-12-24"
+DATE_LONG = "Thursday, December 24, 2026"
+DATE_SHORT = "Dec 24, 2026"
+FLYER_WEEK = "Dec 24 – Dec 30, 2026"
 
 with open(SRC, encoding="utf-8") as f:
     home = f.read()
@@ -129,9 +129,9 @@ PAGE_CSS = """
 # Edit this each morning and re-run to refresh the page.
 # (store, badge class, badge text, product, price, was, note, flyer url or None, photo)
 CHEAPEST_BUTTER = ("Walmart", "store-walmart", "WM", "Great Value Butter, 454 g",
-                   "4.97", "5.96",
-                   "Cheapest butter this week — Metro's $4.44 Lactantia ended Dec 16",
-                   "https://www.canadiansavers.ca/flyers/walmart-flyer/",
+                   "4.97", "5.78",
+                   "Cheapest butter this week — same $4.97 price as last week (Dec 25–30 flyer)",
+                   "https://flyerseek.com/walmart-flyer/",
                    "great-value-butter.jpg")
 
 # (store, badge class, badge text, name, price, unit, note, flyer url, photo)
@@ -139,18 +139,18 @@ CHEAPEST_BUTTER = ("Walmart", "store-walmart", "WM", "Great Value Butter, 454 g"
 # Photos are representative pictures of each product (flyers have no
 # per-product photos to download) — see the note-box on the page.
 DEALS = [
-    ("Food Basics", "store-fb", "FB", "Selection Bacon, 375 g", "2.98", "each",
-     "", "https://flyerseek.com/food-basics-flyer/", "bacon.jpg"),
-    ("Food Basics", "store-fb", "FB", "Selection Large Eggs, 12-pack", "2.98", "each",
-     "", "https://flyerseek.com/food-basics-flyer/", "eggs-12.jpg"),
-    ("Food Basics", "store-fb", "FB", "Broccoli Crowns", "0.99", "each",
-     "", "https://flyerseek.com/food-basics-flyer/", "broccoli-crowns.jpg"),
-    ("No Frills", "store-nf", "NF", "Armstrong or PC Shredded Cheese or Armstrong Cheese Bar, 400 g", "3.98", "each",
-     "", "https://weeklyadhunters.com/no-frills-weekly-offer-flyers/", "shredded-cheese.jpg"),
-    ("No Frills", "store-nf", "NF", "Red or Green Seedless Grapes", "1.99", "/lb",
-     "", "https://weeklyadhunters.com/no-frills-weekly-offer-flyers/", "green-grapes.jpg"),
-    ("FreshCo", "store-fc", "FC", "Seedless Cucumbers", "0.99", "each",
-     "", "https://weeklyadhunters.com/freshco-weekly-deals-flyer/", "cucumbers.jpg"),
+    ("No Frills", "store-nf", "NF", "No Name Medium White Eggs, 30-pack", "6.98", "each",
+     "PC Optimum member price ($7.99 non-members)", "https://smartcanucks.ca/no-frills-ontario-flyer-deals-december-24th-30th-2/", "eggs-30.jpg"),
+    ("No Frills", "store-nf", "NF", "Neilson Trutaste Milk, 4 L", "5.99", "each",
+     "", "https://smartcanucks.ca/no-frills-ontario-flyer-deals-december-24th-30th-2/", "milk-4l.jpg"),
+    ("FreshCo", "store-fc", "FC", "Seedless Oranges", "0.88", "/lb",
+     "", "https://smartcanucks.ca/freshco-ontario-flyer-deals-december-24th-31st/", "oranges.jpg"),
+    ("FreshCo", "store-fc", "FC", "Avocados, 5-pack", "2.88", "each",
+     "", "https://smartcanucks.ca/freshco-ontario-flyer-deals-december-24th-31st/", "avocados.jpg"),
+    ("Food Basics", "store-fb", "FB", "Classico Pasta Sauce 218–650 mL or Catelli Gluten Free Pasta 340 g", "2.97", "each",
+     "", "https://flyerseek.com/food-basics-flyer/", "classico-sauce.jpg"),
+    ("Walmart", "store-walmart", "WM", "Bulk Honeycrisp Apples", "1.98", "/lb",
+     "", "https://flyerseek.com/walmart-flyer/", "apples-oranges.jpg"),
 ]
 
 
@@ -445,7 +445,21 @@ with open(sm_path, encoding="utf-8") as f:
     sm = f.read()
 if "/groceries" in sm:
     assert sm.count("<loc>") >= 9
-    print(f"sitemap.xml already lists /groceries — skipping ({sm.count('<loc>')} URLs)")
+    # Refresh the /groceries lastmod to this build's date (page changed today).
+    # Added Dec 24, 2026: live sitemap kept showing the previous flyer week's
+    # date because this branch used to skip without updating lastmod, and the
+    # groceries job must push sitemap.xml along with groceries.html.
+    import re as _re
+    sm2, n = _re.subn(
+        r"(<loc>https://cadiscount\.ca/groceries</loc>\s*<lastmod>)[^<]+(</lastmod>)",
+        r"\g<1>" + DATE_ISO + r"\g<2>", sm)
+    assert n == 1, f"expected 1 /groceries lastmod, patched {n}"
+    if sm2 != sm:
+        with open(sm_path, "w", encoding="utf-8") as f:
+            f.write(sm2)
+        print(f"sitemap.xml /groceries lastmod -> {DATE_ISO} (push sitemap.xml too)")
+    else:
+        print(f"sitemap.xml /groceries lastmod already {DATE_ISO}")
 else:
     assert sm.count("<loc>") == 8, f"sitemap should list 8 URLs, found {sm.count('<loc>')}"
     entry = """  <url>
