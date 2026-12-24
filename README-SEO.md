@@ -188,6 +188,19 @@
   the whole homepage, so it may also appear on /page-2 until expiry.
   REMOVE the banner section in the Jan 1, 2027 build, or sooner if
   the offer ends early.
+- Featured No Frills grocery banner (added Dec 24, 2026, for that
+  day's TikTok video): a `.pinned-offer` section below the Cineplex
+  banner, "No Frills this week: eggs 30-pack $6.98, wings $3.49/lb",
+  conditions (eggs PC Optimum price, flyer December 24 to
+  December 30, 2026, closed December 25), photo
+  assets/nofrills-eggs.jpg (representative), button to
+  https://cadiscount.ca/groceries. It contains the dates
+  "December 30, 2026" and "December 25" — daily date replacements
+  must not mangle them (check after each rebuild). Homepage builds
+  chain from the previous index.html so it carries forward;
+  build-page2.py may copy it to /page-2 until expiry.
+  REMOVE the banner section in the Dec 31, 2026 build, or sooner
+  if the flyer ends early.
 - The Pita Land today-only banner (Dec 23, 2026 video) was removed
   Dec 24, 2026 in the same update that added the Cineplex banner;
   page-2 had no copy.
