@@ -213,3 +213,17 @@
   build-about-privacy.py (whose beacon f-string brace bug and missing
   Post-a-deal footer link were also fixed Dec 24) so rebuilds keep it.
   Do not restore the old denial — AdSense requires this disclosure.
+- Featured Lisbon flight banner (added Dec 25, 2026, for that day's
+  TikTok video): a `.pinned-offer` section below the No Frills banner,
+  "Toronto to Lisbon $673.29 round trip on Porter", February 7–15, 2027
+  (8 nights), from Billy Bishop (YTZ), 1 stop via Montreal, 11h55m out /
+  13h45m back, Basic carry-on, no changes/refunds, nonstop $1,206 saves
+  $532, photo assets/lisbon-flight.jpg (Wikimedia Commons stock),
+  button to https://cadiscount.ca/flights. Fares move fast: the daily
+  deals run MUST recheck this fare every morning and update the banner
+  price/dates or REMOVE the banner when the fare changes or is gone.
+  It contains the date string "February 7–15, 2027" (written with an
+  &ndash; entity in index.html) - daily date replacements must not
+  mangle it (check after each rebuild). Homepage builds chain from the
+  previous index.html so it carries forward; build-page2.py may copy it
+  to /page-2.
