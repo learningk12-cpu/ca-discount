@@ -227,3 +227,10 @@
   mangle it (check after each rebuild). Homepage builds chain from the
   previous index.html so it carries forward; build-page2.py may copy it
   to /page-2.
+
+- Sitemap lastmod honesty (fixed Dec 26, 2026): only bump a page's
+  `<lastmod>` when that page actually changed. Daily pages (/, /flights,
+  /page-2, /archive) move daily; /groceries moves only on the weekly
+  Thursday flyer update (Dec 24, 2026 flyer -> lastmod 2026-12-24, even
+  though the homepage rebuilds daily); /privacy lastmod is 2026-12-24
+  (AdSense wording change). Do not fake-freshen unchanged pages.
