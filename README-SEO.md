@@ -241,6 +241,19 @@
   rebuild). Homepage builds chain from the previous index.html so it
   carries forward; build-page2.py may copy it to /page-2.
 
+- Featured Adidas Ice Dive banner (added Dec 26, 2026, for that day's
+  TikTok video from Bilal's Walmart beauty gifts link): a `.pinned-offer`
+  section SECOND, directly below pinned OpenCare (newest video banner
+  goes second so TikTok traffic finds it first — Bilal can ask to move
+  it), "Adidas Ice Dive Gift Set $9.99 at Walmart — 50% off"
+  (was $19.98, 100 mL EDT + 250 mL shower gel, Boxing Week ends
+  December 30, 2026), photo assets/walmart-adidas-ice-dive.jpg,
+  button to clean Walmart product URL (item 6M66W9YZ4YW8, affiliate
+  tags stripped). REMOVE in the Dec 31, 2026 build or sooner if price
+  changes/stock ends. Protect date strings "December 30, 2026" and
+  "December 26, 2026" from daily date replacements. Homepage builds
+  chain forward; build-page2.py may copy it to /page-2.
+
 - Sitemap lastmod honesty (fixed Dec 26, 2026): only bump a page's
   `<lastmod>` when that page actually changed. Daily pages (/, /flights,
   /page-2, /archive) move daily; /groceries moves only on the weekly
