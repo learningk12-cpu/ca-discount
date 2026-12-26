@@ -228,6 +228,19 @@
   previous index.html so it carries forward; build-page2.py may copy it
   to /page-2.
 
+- Featured ASUS Chromebook banner (added Dec 26, 2026, for that day's
+  TikTok video): a `.pinned-offer` section below the Lisbon banner,
+  "ASUS Chromebook CM14 $249.98 at Walmart — 50% off" (was $499.98,
+  Boxing Week, 4GB RAM/64GB/ChromeOS basic laptop), photo
+  assets/walmart-asus-chromebook.jpg, button to the clean Walmart
+  product URL (item 1VPZY3WPYHV1). No fixed end date was shown —
+  the daily deals run MUST recheck the price/stock every morning and
+  update or REMOVE the banner when the price changes, stock ends, or
+  Boxing Week ends. It contains the date string "December 26, 2026" —
+  daily date replacements must not mangle it (check after each
+  rebuild). Homepage builds chain from the previous index.html so it
+  carries forward; build-page2.py may copy it to /page-2.
+
 - Sitemap lastmod honesty (fixed Dec 26, 2026): only bump a page's
   `<lastmod>` when that page actually changed. Daily pages (/, /flights,
   /page-2, /archive) move daily; /groceries moves only on the weekly
