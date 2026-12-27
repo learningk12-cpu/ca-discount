@@ -254,6 +254,18 @@
   "December 26, 2026" from daily date replacements. Homepage builds
   chain forward; build-page2.py may copy it to /page-2.
 
+- Featured One-Pan pan banner (added Dec 27, 2026, for that day's
+  TikTok video from Bilal's Kitchen Stuff Plus link): a `.pinned-offer`
+  section BELOW the Adidas banner (Adidas stays second until its
+  Dec 30 expiry per Bilal), "One-Pan Deep Fry Pan with Steamer $39.19
+  at Kitchen Stuff Plus — 51% off" (was $79.99, 10 in/26 cm/3.7 L
+  Spice, steamer basket), photo assets/kitchenstuffplus-one-pan.jpg,
+  button to clean Kitchen Stuff Plus product URL (9496). No fixed end
+  date shown — daily deals run MUST recheck price/stock and update or
+  REMOVE when price changes or stock ends. Protect date string
+  "December 27, 2026" from daily date replacements. Homepage builds
+  chain forward; build-page2.py may copy it to /page-2.
+
 - Sitemap lastmod honesty (fixed Dec 26, 2026): only bump a page's
   `<lastmod>` when that page actually changed. Daily pages (/, /flights,
   /page-2, /archive) move daily; /groceries moves only on the weekly
