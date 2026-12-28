@@ -291,3 +291,17 @@
   with &ndash; entity in index.html) and "December 28, 2026" from daily
   date replacements. Homepage builds chain forward; build-page2.py
   may copy it to /page-2.
+
+- Featured eBay adidas mini ball banner (added Dec 28, 2026, for that
+  day's TikTok video from Bilal's eBay link): a `.pinned-offer`
+  section BELOW the Adidas Ice Dive banner (Adidas stays second until
+  its Dec 30 expiry per Bilal), above the Dublin banner, "adidas
+  Champions League Mini Ball $8.00 on eBay — 64% off" (list $22.00,
+  brand new, free shipping in Canada, official adidas Canada eBay
+  store, only 10 left at check), photo assets/ebay-adidas-miniball.jpg
+  (exact model KE9770, retailer photo), button to clean eBay URL
+  https://www.ebay.ca/itm/377670933254 (tracking params stripped).
+  No fixed end date — daily deals run MUST recheck price/stock and
+  update or REMOVE when price changes or stock ends. Protect date
+  string "December 28, 2026" from daily date replacements. Homepage
+  builds chain forward; build-page2.py may copy it to /page-2.
