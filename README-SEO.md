@@ -272,3 +272,22 @@
   Thursday flyer update (Dec 24, 2026 flyer -> lastmod 2026-12-24, even
   though the homepage rebuilds daily); /privacy lastmod is 2026-12-24
   (AdSense wording change). Do not fake-freshen unchanged pages.
+
+- Featured Dublin flight banner (added Dec 28, 2026, for that day's
+  TikTok video): a `.pinned-offer` section BELOW the Adidas banner
+  (Adidas stays second until its Dec 30 expiry per Bilal), above the
+  One-Pan banner, "Toronto to Dublin $649.52 round trip on Icelandair",
+  February 1–7, 2027 (6 nights), from Pearson (YYZ), 1 stop via
+  Reykjavík, 9h35m out / 11h45m back, Economy Light carry-on, no
+  changes/refunds, nonstop $923.52 saves $274, photo
+  assets/dublin-flight.jpg (Wikimedia Commons stock, Ha'penny Bridge),
+  button to https://cadiscount.ca/flights. Dublin card also added to
+  build-flights.py FLIGHTS Dec 28, 2026 as cheapest card (9 cards:
+  3 nonstop + 6 one-stop; hero/meta from $649.52) — daily deals run
+  MUST include YYZ-DUB Feb 1–7, 2027 in its Duffel rechecks, update
+  card+banner price/dates or REMOVE banner when fare changes/is gone.
+  Lisbon banner tag changed to plain "Featured flight" Dec 28 (Dublin
+  is cheapest now). Protect date strings "February 1–7, 2027" (written
+  with &ndash; entity in index.html) and "December 28, 2026" from daily
+  date replacements. Homepage builds chain forward; build-page2.py
+  may copy it to /page-2.
