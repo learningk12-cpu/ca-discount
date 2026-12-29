@@ -30,8 +30,11 @@
 - The homepage has a pinned OpenCare referral banner at the top (between
   the hero and the store filters, added Dec 1, 2026): two teeth-cleaning
   photos (assets/opencare-cleaning-1.jpg, assets/opencare-cleaning-2.jpg),
-  "$150 Mastercard gift card for your first dentist visit", button linking
+  "$125 Mastercard gift card for your first dentist visit", button linking
   to https://is.gd/TEsjzw, styled by the `.pinned-offer` CSS in index.html.
+  Amount updated $150 -> $125 on Dec 29, 2026: Bilal's link page shows
+  "$125 Mastercard gift card when you refer a friend" (receipt, reviewed
+  within 3 business days); banner must match the linked page.
   It contains no date strings, so the daily date replacements leave it
   alone — but it must survive daily rebuilds like the pagination bar and
   the "More" section: the build scripts start from the current index.html,
