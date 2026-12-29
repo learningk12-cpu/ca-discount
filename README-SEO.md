@@ -305,3 +305,24 @@
   update or REMOVE when price changes or stock ends. Protect date
   string "December 28, 2026" from daily date replacements. Homepage
   builds chain forward; build-page2.py may copy it to /page-2.
+- Default social-share image (added Dec 29, 2026 SEO rotation):
+  `assets/og-default.jpg` (1200x630 branded card, no date/price). The 9
+  pages that had no og:image (flights, groceries, contact, about, privacy,
+  archive, postadeal, how-we-check, deal-guide) now carry og:image +
+  twitter summary_large_image pointing at it; the 7 build templates
+  (build-about-privacy, build-archive, build-contact, build-content-pages,
+  build-flights, build-groceries, build-postadeal) emit the same tags so
+  rebuilds keep them. Homepage/page-2 keep their daily deal photo og:image.
+  Do not delete assets/og-default.jpg from the repo.
+- Featured SoftMoc Puma Speedcat banner (added Dec 29, 2026, for that
+  day's TikTok video): a `.pinned-offer` section BELOW the Adidas Ice
+  Dive banner (Adidas stays second until its Dec 30 expiry per Bilal),
+  above the eBay mini ball banner, "Puma Speedcat Nova Ballet Flat
+  $54.99 at SoftMoc — 50% off" (was $109.99, save $55, Black/Silver,
+  women's sizes 6-10 listed, clearance while quantities last, may ship
+  without original box, possible additional shipping fees), photo
+  assets/softmoc-puma-speedcat.jpg, button to clean SoftMoc product URL
+  (40834202). No fixed end date — daily deals run MUST recheck
+  price/stock and update or REMOVE when price changes or stock ends.
+  Protect date string "December 29, 2026" from daily date replacements.
+  Homepage builds chain forward; build-page2.py may copy it to /page-2.
