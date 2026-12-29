@@ -191,15 +191,16 @@
 - Featured No Frills grocery banner (added Dec 24, 2026, for that
   day's TikTok video): a `.pinned-offer` section below the Cineplex
   banner, "No Frills this week: eggs 30-pack $6.98, wings $3.49/lb",
-  conditions (eggs PC Optimum price, flyer December 24 to
-  December 30, 2026, closed December 25), photo
+  conditions (eggs PC Optimum price, flyer December 25 to
+  December 31, 2026 — corrected Dec 29, 2026 from official flyer;
+  banner originally said Dec 24-30), photo
   assets/nofrills-eggs.jpg (representative), button to
   https://cadiscount.ca/groceries. It contains the dates
-  "December 30, 2026" and "December 25" — daily date replacements
+  "December 31, 2026" — daily date replacements
   must not mangle them (check after each rebuild). Homepage builds
   chain from the previous index.html so it carries forward;
   build-page2.py may copy it to /page-2 until expiry.
-  REMOVE the banner section in the Dec 31, 2026 build, or sooner
+  REMOVE the banner section in the Jan 1, 2027 build, or sooner
   if the flyer ends early.
 - The Pita Land today-only banner (Dec 23, 2026 video) was removed
   Dec 24, 2026 in the same update that added the Cineplex banner;
@@ -326,3 +327,21 @@
   price/stock and update or REMOVE when price changes or stock ends.
   Protect date string "December 29, 2026" from daily date replacements.
   Homepage builds chain forward; build-page2.py may copy it to /page-2.
+
+- DAILY BANNER CHECK (Bilal standing rule Dec 29, 2026: "Daily check
+  all banner deals if they are not expired if expired remove banner"):
+  every morning in the daily deals run, check EVERY featured banner
+  below the pinned OpenCare banner — price/stock/end date on the
+  store's own page, fare for flight banners (Duffel). Remove
+  expired/out-of-stock/price-changed banners in that same build,
+  including /page-2 copies; update the price when changed but still
+  valid. Blocked check (Walmart robot-check, page won't load):
+  corroborate on the store's own category/search/product data, never
+  snippet prose alone; do not remove on a failed fetch alone when the
+  last verified check is recent and the end date has not passed —
+  flag it in the daily report instead. Keep order rules (Adidas Ice
+  Dive second until Dec 30, 2026 expiry), protect banner date
+  strings, OpenCare pinned stays unless its offer clearly ended.
+  Report removals/updates in the daily deals list. This rule is also
+  in the daily-canada-deals-8am job body and tiktok_deal_videos
+  SKILL.md.
