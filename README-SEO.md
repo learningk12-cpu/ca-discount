@@ -331,6 +331,22 @@
   Protect date string "December 29, 2026" from daily date replacements.
   Homepage builds chain forward; build-page2.py may copy it to /page-2.
 
+- Featured Best Buy Logitech MK270 banner (added Dec 30, 2026, for
+  that day's TikTok video, Bilal approved below-50% deal): a
+  `.pinned-offer` section BELOW the Adidas Ice Dive banner (Adidas
+  stays second until its Dec 30 expiry per Bilal), above the Puma
+  banner, "Logitech MK270 Wireless Keyboard & Mouse Combo $24.99
+  at Best Buy — SAVE $10" (black, model 920-004536, USB receiver,
+  sale ends December 31, 2026, online shipping only, no store
+  pickup, below usual 50% bar — no % claim), photo
+  assets/bestbuy-logitech-mk270.jpg (exact-model photo via Amazon
+  media, not Best Buy listing photo), button to clean Best Buy
+  product URL (10347500). REMOVE the banner section in the
+  Jan 1, 2027 build, or sooner if price changes/stock ends.
+  Protect date strings "December 31, 2026" and "December 30, 2026"
+  from daily date replacements. Homepage builds chain forward;
+  build-page2.py may copy it to /page-2.
+
 - DAILY BANNER CHECK (Bilal standing rule Dec 29, 2026: "Daily check
   all banner deals if they are not expired if expired remove banner"):
   every morning in the daily deals run, check EVERY featured banner
