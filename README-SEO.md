@@ -347,6 +347,19 @@
   from daily date replacements. Homepage builds chain forward;
   build-page2.py may copy it to /page-2.
 
+- Featured eBay adidas Galaxy 7 pink banner (added Dec 31, 2026,
+  for that day's TikTok video, Bilal picked pink): `.pinned-offer`
+  section SECOND below pinned OpenCare (Adidas Ice Dive banner
+  expired Dec 30 and was removed Dec 31 from homepage + /page-2),
+  above Logitech banner, "adidas Galaxy 7 Women's Pink Runners
+  $28.00 on eBay — 65% off" (list $80, Silver Violet/Lucid Pink,
+  new with box, direct from adidas eBay store, select colour+size,
+  check shipping at checkout, while stock lasts), photo
+  assets/ebay-adidas-galaxy7-pink.jpg (exact pink variant listing
+  image), button to clean eBay URL 377587793465. Daily recheck;
+  REMOVE when price changes/pink stock ends. Protect date string
+  "December 31, 2026" from daily replacements.
+
 - DAILY BANNER CHECK (Bilal standing rule Dec 29, 2026: "Daily check
   all banner deals if they are not expired if expired remove banner"):
   every morning in the daily deals run, check EVERY featured banner
